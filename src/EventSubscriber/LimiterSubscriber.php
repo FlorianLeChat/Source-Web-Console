@@ -31,9 +31,9 @@ final readonly class LimiterSubscriber implements EventSubscriberInterface
         $request = $event->getRequest();
 
         // On vérifie ensuite si la requête est une requête API ou non
-        //  avant de créer le limiteur de requêtes.
+        //  avant de créer le limiteur de requêtes propre à l'adresse IP du client.
         $apiRoute = str_contains($request->getUri(), "/api/");
-        $limiter = $this->apiLimiter->create($request->getUser());
+        $limiter = $this->apiLimiter->create($request->getClientIp());
 
         if ($apiRoute && !$limiter->consume(1)->isAccepted())
         {

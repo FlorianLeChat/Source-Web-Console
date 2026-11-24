@@ -40,11 +40,11 @@ final class LimiterSubscriberTest extends TestCase
     //
     // Envoi d'une requête vers une route donnée.
     //
-    private function dispatch(string $uri): RequestEvent
+    private function dispatch(string $uri, string $address = "127.0.0.1"): RequestEvent
     {
         $event = new RequestEvent(
             $this->createStub(HttpKernelInterface::class),
-            Request::create($uri),
+            Request::create($uri, server: ["REMOTE_ADDR" => $address]),
             HttpKernelInterface::MAIN_REQUEST
         );
 
@@ -81,5 +81,18 @@ final class LimiterSubscriberTest extends TestCase
 
         // Requête vers une page classique (jamais limitée).
         self::assertNull($this->dispatch("/dashboard")->getResponse());
+    }
+
+    //
+    // Limitation indépendante pour chaque adresse IP.
+    //
+    public function testApiRateLimitPerAddress(): void
+    {
+        // Première adresse IP (limite atteinte).
+        self::assertNull($this->dispatch("/api/server/monitor", "198.51.100.1")->getResponse());
+        self::assertNotNull($this->dispatch("/api/server/monitor", "198.51.100.1")->getResponse());
+
+        // Seconde adresse IP (quota distinct).
+        self::assertNull($this->dispatch("/api/server/monitor", "198.51.100.2")->getResponse());
     }
 }
