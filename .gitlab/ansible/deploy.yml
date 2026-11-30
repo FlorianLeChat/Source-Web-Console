@@ -33,7 +33,7 @@
                 keep_newer: true
 
         -   name: Synchronisation des fichiers avec suppression des fichiers obsolètes
-            command: rsync -a --delete "{{ application_path }}_temp/" "{{ application_path }}/"
+            command: rsync -a --delete --exclude=/logs "{{ application_path }}_temp/" "{{ application_path }}/"
 
         -   name: Création du répertoire monté dans Docker
             file:
