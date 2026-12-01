@@ -22,13 +22,13 @@ variables:
     COMPOSER_CACHE_DIR: "$CI_PROJECT_DIR/.composer/cache"
 
 cache:npm:
-    image: node:22-alpine
+    image: node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
     stage: cache
     script:
         - npm ci --cache .npm --prefer-offline --no-audit
 
 cache:composer:
-    image: php:8.2-cli-alpine
+    image: php:8.2-cli-alpine@sha256:f6e1667c967874b9406afd8bab509b2500fd5085187703b07f7d27d6255d9c4e
     stage: cache
     script:
         - curl -sSLf -o /usr/local/bin/install-php-extensions https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions
@@ -38,7 +38,7 @@ cache:composer:
 
 lint:eslint:
     stage: lint
-    image: node:22-alpine
+    image: node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
     before_script:
         - npm ci --cache .npm --prefer-offline --no-audit
     script:
@@ -50,7 +50,7 @@ lint:eslint:
         expire_in: 1 hour
 
 lint:phpcs:
-    image: php:8.2-cli-alpine
+    image: php:8.2-cli-alpine@sha256:f6e1667c967874b9406afd8bab509b2500fd5085187703b07f7d27d6255d9c4e
     stage: lint
     before_script:
         - curl -sSLf -o /usr/local/bin/install-php-extensions https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions
@@ -61,7 +61,7 @@ lint:phpcs:
         - vendor/bin/phpcs -s
 
 lint:phpstan:
-    image: php:8.2-cli-alpine
+    image: php:8.2-cli-alpine@sha256:f6e1667c967874b9406afd8bab509b2500fd5085187703b07f7d27d6255d9c4e
     stage: lint
     before_script:
         - curl -sSLf -o /usr/local/bin/install-php-extensions https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions
@@ -77,7 +77,7 @@ lint:phpstan:
         expire_in: 1 hour
 
 lint:phpmd:
-    image: php:8.2-cli-alpine
+    image: php:8.2-cli-alpine@sha256:f6e1667c967874b9406afd8bab509b2500fd5085187703b07f7d27d6255d9c4e
     stage: lint
     before_script:
         - curl -sSLf -o /usr/local/bin/install-php-extensions https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions
@@ -94,7 +94,7 @@ lint:phpmd:
 
 bundle:assets:
     stage: bundle
-    image: node:22-alpine
+    image: node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
     before_script:
         - npm ci --cache .npm --prefer-offline --no-audit
     script:
@@ -105,7 +105,7 @@ bundle:assets:
         expire_in: 1 hour
 
 test:phpunit:
-    image: php:8.2-cli-alpine
+    image: php:8.2-cli-alpine@sha256:f6e1667c967874b9406afd8bab509b2500fd5085187703b07f7d27d6255d9c4e
     stage: test
     variables:
         XDEBUG_MODE: coverage
@@ -133,7 +133,7 @@ test:phpunit:
 
 .build:project:
     stage: build
-    image: alpine:3
+    image: alpine:3@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
     before_script:
         - apk add --no-cache zip
         - mv $ENV_FILE .env
@@ -182,9 +182,9 @@ build:project:production:
 
 .build:docker:
     stage: build
-    image: docker:29
+    image: docker:29@sha256:788c403e819858c41171119a6fa32ac79431d3ea5b50596a9712a5a7db5a1679
     services:
-        - docker:29-dind-rootless
+        - docker:29-dind-rootless@sha256:5e9c9ba41ba85de700f2b27e8fca05e85c05c68a5412ac7fd790b07fe039262f
     variables:
         DOCKER_TLS_CERTDIR: "/certs"
     script:
@@ -272,7 +272,7 @@ analyze:docker-container:
 
 .deploy:ansible:
     stage: deploy
-    image: alpine:3
+    image: alpine:3@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
     variables:
         GIT_STRATEGY: none
     resource_group: $CI_ENVIRONMENT_NAME
