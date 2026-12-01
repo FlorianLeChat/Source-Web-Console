@@ -2,7 +2,7 @@ name: source-web-console
 
 services:
     cache:
-        image: valkey/valkey:8
+        image: valkey/valkey:8@sha256:5032c4dd7abe08d6fd9382054608183e2bf1f7e3895ef619b8784698454325f7
         command: >
             --requirepass ${CACHE_PASSWORD}
             --maxmemory 128mb
@@ -16,7 +16,7 @@ services:
             start_period: 30s
 
     database:
-        image: mariadb:12
+        image: mariadb:12@sha256:7a6c5d2070f93bb2b233ca818e46dc5ae2f25dd655f794e5216e36dba2d114a3
         command: --collation-server=utf8mb4_unicode_ci
         volumes:
             - mariadb_data:/var/lib/mysql
