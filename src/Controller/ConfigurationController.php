@@ -159,31 +159,23 @@ final class ConfigurationController extends AbstractController
         switch ($type)
         {
             case "hostname":
-            {
                 // Édition du nom du serveur.
                 $content = preg_replace("/hostname \"(.*)\"/i", "hostname \"$value\"", $content);
                 break;
-            }
 
             case "loading":
-            {
                 // Édition de l'écran de chargement.
                 $content = preg_replace("/sv_loadingurl \"(.*)\"/i", "sv_loadingurl \"$value\"", $content);
                 break;
-            }
 
             case "password":
-            {
                 // Édition du mot de passe d'accès.
                 $content = preg_replace("/rcon_password \"(.*)\"/i", "rcon_password \"$value\"", $content);
                 break;
-            }
 
             default:
-            {
                 // Type inconnu : le contenu du fichier reste inchangé.
                 break;
-            }
         }
 
         // On insère ensuite le nouveau contenu du fichier de configuration.
