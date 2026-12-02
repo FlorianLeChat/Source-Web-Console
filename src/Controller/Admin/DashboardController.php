@@ -5,25 +5,18 @@
 //
 namespace App\Controller\Admin;
 
-use App\Entity\User;
-use App\Entity\Task;
-use App\Entity\Event;
-use App\Entity\Stats;
-use App\Entity\Server;
-use App\Entity\Storage;
-use App\Entity\Contact;
-use App\Entity\Command;
 use App\Twig\AppRuntime;
 use Symfony\Component\Intl\Languages;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Locale;
 use EasyCorp\Bundle\EasyAdminBundle\Config\UserMenu;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use Symfony\Component\Security\Core\User\UserInterface;
+use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
 
+#[AdminDashboard(routePath: "/admin", routeName: "admin_page")]
 final class DashboardController extends AbstractDashboardController
 {
     //
@@ -36,7 +29,6 @@ final class DashboardController extends AbstractDashboardController
     //
     // Route vers la page de l'administration.
     //
-    #[Route("/admin", name: "admin_page")]
     public function index(): Response
     {
         // Récupération des méta-données du site.
@@ -92,17 +84,17 @@ final class DashboardController extends AbstractDashboardController
         return [
             // Utilisateurs.
             MenuItem::section("admin.users"),
-            MenuItem::linkToCrud("footer.contact", "fa-solid fa-envelope", Contact::class),
-            MenuItem::linkToCrud("dashboard.users", "fa-solid fa-users", User::class),
-            MenuItem::linkToCrud("header.subtitle.commands", "fa-solid fa-bolt", Command::class),
+            MenuItem::linkTo(ContactCrudController::class, "footer.contact", "fa-solid fa-envelope"),
+            MenuItem::linkTo(UserCrudController::class, "dashboard.users", "fa-solid fa-users"),
+            MenuItem::linkTo(CommandCrudController::class, "header.subtitle.commands", "fa-solid fa-bolt"),
 
             // Serveurs.
             MenuItem::section("admin.servers"),
-            MenuItem::linkToCrud("dashboard.servers", "fa-solid fa-server", Server::class),
-            MenuItem::linkToCrud("header.subtitle.events", "fa fa-comment", Event::class),
-            MenuItem::linkToCrud("header.subtitle.statistics", "fa-solid fa-chart-line", Stats::class),
-            MenuItem::linkToCrud("header.subtitle.tasks", "fa-solid fa-list-check", Task::class),
-            MenuItem::linkToCrud("header.subtitle.storage", "fa-solid fa-cloud-arrow-down", Storage::class),
+            MenuItem::linkTo(ServerCrudController::class, "dashboard.servers", "fa-solid fa-server"),
+            MenuItem::linkTo(EventCrudController::class, "header.subtitle.events", "fa fa-comment"),
+            MenuItem::linkTo(StatsCrudController::class, "header.subtitle.statistics", "fa-solid fa-chart-line"),
+            MenuItem::linkTo(TaskCrudController::class, "header.subtitle.tasks", "fa-solid fa-list-check"),
+            MenuItem::linkTo(StorageCrudController::class, "header.subtitle.storage", "fa-solid fa-cloud-arrow-down"),
 
             // Pages.
             MenuItem::section("admin.pages"),

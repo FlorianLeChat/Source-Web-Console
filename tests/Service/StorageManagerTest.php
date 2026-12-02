@@ -6,7 +6,7 @@
 namespace App\Tests\Service;
 
 use App\Entity\Storage;
-use phpseclib3\Net\SFTP;
+use phpseclib4\Net\SFTP;
 use App\Service\ServerManager;
 use App\Service\StorageManager;
 use PHPUnit\Framework\TestCase;
