@@ -5,7 +5,7 @@
 //
 namespace App\Tests\Controller;
 
-use phpseclib3\Net\SFTP;
+use phpseclib4\Net\SFTP;
 use App\Tests\TestHelperTrait;
 use App\Repository\UserRepository;
 use App\Repository\ServerRepository;
