@@ -1,4 +1,5 @@
 // Importation des fonctions et constantes communes.
+import $ from "jquery";
 import "./cookies";
 import "./analytics";
 import { addQueuedNotification } from "./functions";

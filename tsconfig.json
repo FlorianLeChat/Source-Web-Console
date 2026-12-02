@@ -3,11 +3,13 @@
 	"include": ["**/eslint.config.mjs", "**/*.ts"],
 	"compilerOptions": {
 		"lib": ["dom", "dom.iterable", "esnext"],
+		"types": ["node", "grecaptcha"],
 		"noEmit": true,
 		"strict": true,
 		"target": "esnext",
 		"module": "esnext",
 		"outDir": "./var",
+		"rootDir": ".",
 		"allowJs": true,
 		"checkJs": true,
 		"incremental": true,
@@ -26,6 +28,7 @@
 		"noUnusedParameters": true,
 		"strictFunctionTypes": true,
 		"verbatimModuleSyntax": true,
+		"noUncheckedSideEffectImports": false,
 		"noFallthroughCasesInSwitch": true,
 		"allowSyntheticDefaultImports": true,
 		"forceConsistentCasingInFileNames": true

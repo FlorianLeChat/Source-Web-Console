@@ -3,6 +3,7 @@
 //  Note : ne s'applique pas à la page des mentions légales.
 //  Source : https://cookieconsent.orestbida.com/reference/configuration-reference.html
 //
+import $ from "jquery";
 import { run } from "vanilla-cookieconsent";
 import { setupRecaptcha } from "./analytics";
 

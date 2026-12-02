@@ -78,17 +78,17 @@ export default defineConfig(
 					dynamicImports: "never"
 				}
 			],
-			"@stylistic/object-curly-newline": [
+			"@stylistic/comma-style": [ "error", "last" ],
+			"@stylistic/space-in-parens": "off",
+			"@stylistic/list-style": [
 				"error",
 				{
-					ImportDeclaration: {
-						minProperties: 0
+					overrides: {
+						"()": { singleLine: { spacing: "always" } },
+						"[]": { singleLine: { spacing: "always" } }
 					}
 				}
 			],
-			"@stylistic/comma-style": [ "error", "last" ],
-			"@stylistic/space-in-parens": [ "error", "always" ],
-			"@stylistic/array-bracket-spacing": [ "error", "always" ],
 			"@stylistic/template-curly-spacing": [ "error", "always" ],
 			"@stylistic/member-delimiter-style": [
 				"error",

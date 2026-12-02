@@ -1,6 +1,7 @@
-const Encore = require( "@symfony/webpack-encore" );
+import Encore from "@symfony/webpack-encore";
+import dotenv from "dotenv";
 
-require( "dotenv" ).config();
+dotenv.config();
 
 if ( !Encore.isRuntimeEnvironmentConfigured() )
 {
@@ -28,7 +29,6 @@ Encore
 	.addEntry( "tasks", "./assets/scripts/pages/tasks.ts" )
 	.addEntry( "user", "./assets/scripts/pages/user.ts" )
 	.splitEntryChunks()
-	.autoProvidejQuery()
 	.enableTypeScriptLoader()
 	.enableSingleRuntimeChunk()
 	.cleanupOutputBeforeBuild()
@@ -44,10 +44,9 @@ Encore
 		options.fileName = "webpack-manifest.json";
 		options.publicPath = "build/";
 	} )
-	.configureBabelPresetEnv( ( config ) =>
+	.configureBabel( ( config ) =>
 	{
-		config.useBuiltIns = "usage";
-		config.corejs = "3.43";
+		config.plugins.push( [ "polyfill-corejs3", { method: "usage-global", version: "3.51" } ] );
 	} )
 	.copyFiles( [
 		{ from: "./assets/favicons", to: "favicons/[path][name].[ext]" }, // https://github.com/symfony/webpack-encore/issues/796#issuecomment-653091438
@@ -62,10 +61,14 @@ Encore
 	.configureFontRule( {
 		type: "asset"
 	} )
+	.configureCssMinimizerPlugin( ( options, MinimizerPlugin ) =>
+	{
+		options.minify = MinimizerPlugin.lightningCssMinify;
+	} )
 	.enableSassLoader()
 	.enableIntegrityHashes( Encore.isProduction() );
 
-const config = Encore.getWebpackConfig();
+const config = await Encore.getWebpackConfig();
 config.output.publicPath = "auto";
 config.plugins
 	.filter( ( plugin ) => plugin.constructor.name === "EntryPointsPlugin" )
@@ -74,4 +77,4 @@ config.plugins
 		plugin.publicPath = "build/";
 	} );
 
-module.exports = config;
+export default config;

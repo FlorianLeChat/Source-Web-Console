@@ -1,3 +1,5 @@
+import $ from "jquery";
+
 //
 // Permet d'ajouter le mécanisme de fonctionnement de Google reCAPTCHA.
 //  Source : https://www.google.com/recaptcha/about/
