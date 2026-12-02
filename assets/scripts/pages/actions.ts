@@ -1,4 +1,5 @@
 // Importation de la feuille de style.
+import $ from "jquery";
 import "../../styles/desktop/actions.scss";
 
 // Importation des fonctions et constantes communes.

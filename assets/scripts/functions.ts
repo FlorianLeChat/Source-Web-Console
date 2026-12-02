@@ -1,3 +1,5 @@
+import $ from "jquery";
+
 //
 // Permet d'afficher des notifications textuelles après une action.
 //  Source : https://www.w3schools.com/howto/howto_js_snackbar.asp

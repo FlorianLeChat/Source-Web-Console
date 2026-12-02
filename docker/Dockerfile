@@ -8,7 +8,7 @@ RUN apt-get update && \
 
 WORKDIR /var/www/html
 
-FROM node:22-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS assets
+FROM node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f AS assets
 
 WORKDIR /usr/src/app
 
@@ -18,7 +18,7 @@ RUN --mount=type=cache,target=/root/.npm \
     npm ci
 
 COPY assets ./assets
-COPY .env tsconfig.json webpack.config.js ./
+COPY .env tsconfig.json webpack.config.mjs ./
 
 RUN npm run build
 

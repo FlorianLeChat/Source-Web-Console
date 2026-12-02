@@ -19,7 +19,7 @@
 **/Dockerfile
 **/compose.*
 **/LICENSE
-!webpack.config.js
+!webpack.config.mjs
 **/.env.local
 **/.env.*.local
 **/.idea
