@@ -28,7 +28,7 @@ cache:npm:
         - npm ci --cache .npm --prefer-offline --no-audit
 
 cache:composer:
-    image: php:8.2-cli-alpine@sha256:f6e1667c967874b9406afd8bab509b2500fd5085187703b07f7d27d6255d9c4e
+    image: php:8.3-cli-alpine@sha256:6af812ec8035623727a7a9bfa41c6e8838e93dcad82e9119f33d9da130c5a472
     stage: cache
     script:
         - curl -sSLf -o /usr/local/bin/install-php-extensions https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions
@@ -50,7 +50,7 @@ lint:eslint:
         expire_in: 1 hour
 
 lint:phpcs:
-    image: php:8.2-cli-alpine@sha256:f6e1667c967874b9406afd8bab509b2500fd5085187703b07f7d27d6255d9c4e
+    image: php:8.3-cli-alpine@sha256:6af812ec8035623727a7a9bfa41c6e8838e93dcad82e9119f33d9da130c5a472
     stage: lint
     before_script:
         - curl -sSLf -o /usr/local/bin/install-php-extensions https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions
@@ -61,7 +61,7 @@ lint:phpcs:
         - vendor/bin/phpcs -s
 
 lint:phpstan:
-    image: php:8.2-cli-alpine@sha256:f6e1667c967874b9406afd8bab509b2500fd5085187703b07f7d27d6255d9c4e
+    image: php:8.3-cli-alpine@sha256:6af812ec8035623727a7a9bfa41c6e8838e93dcad82e9119f33d9da130c5a472
     stage: lint
     before_script:
         - curl -sSLf -o /usr/local/bin/install-php-extensions https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions
@@ -77,7 +77,7 @@ lint:phpstan:
         expire_in: 1 hour
 
 lint:phpmd:
-    image: php:8.2-cli-alpine@sha256:f6e1667c967874b9406afd8bab509b2500fd5085187703b07f7d27d6255d9c4e
+    image: php:8.3-cli-alpine@sha256:6af812ec8035623727a7a9bfa41c6e8838e93dcad82e9119f33d9da130c5a472
     stage: lint
     before_script:
         - curl -sSLf -o /usr/local/bin/install-php-extensions https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions
@@ -105,7 +105,7 @@ bundle:assets:
         expire_in: 1 hour
 
 test:phpunit:
-    image: php:8.2-cli-alpine@sha256:f6e1667c967874b9406afd8bab509b2500fd5085187703b07f7d27d6255d9c4e
+    image: php:8.3-cli-alpine@sha256:6af812ec8035623727a7a9bfa41c6e8838e93dcad82e9119f33d9da130c5a472
     stage: test
     variables:
         XDEBUG_MODE: coverage

@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
-FROM dunglas/frankenphp:1-php8.2@sha256:4bde9b7c318029a2c0a597be3b5edd1f374898e5711b068faeb57c04ac8cb692 AS base
+FROM dunglas/frankenphp:1-php8.3@sha256:041107fa408ffb44448707418216218974468f4081e6213979e3b730ccdedf43 AS base
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends tzdata && \
