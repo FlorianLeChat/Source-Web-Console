@@ -108,6 +108,7 @@ final class RepositoryTest extends KernelTestCase
     //
     // Enregistrement et suppression d'une entité avec et sans écriture immédiate.
     //
+    /** @param class-string $class */
     #[DataProvider("entityProvider")]
     public function testSaveAndRemove(string $class): void
     {

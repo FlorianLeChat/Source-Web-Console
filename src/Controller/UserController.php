@@ -203,7 +203,7 @@ final class UserController extends AbstractController
         // On envoie enfin la réponse au client, avec une réponse spécifique
         //  pour les comptes à usage unique.
         return $oneTime ? new JsonResponse([
-            "link" => $link ?? "",
+            "link" => $link,
             "message" => $this->translator->trans("form.register.onetime.success")
         ], Response::HTTP_ACCEPTED) : new Response(
             $this->translator->trans("form.register.success"),

@@ -66,43 +66,33 @@ final class ScheduledTasksExecutor extends Command
                 switch ($task->getAction())
                 {
                     case Server::ACTION_SHUTDOWN:
-                    {
                         // Requête d'arrêt classique.
                         $io->text("Shutting down server...");
                         $this->serverManager->query->Rcon("sv_shutdown");
                         break;
-                    }
 
                     case Server::ACTION_RESTART:
-                    {
                         // Requête de redémarrage.
                         $io->text("Restarting server...");
                         $this->serverManager->query->Rcon("_restart");
                         break;
-                    }
 
                     case Server::ACTION_UPDATE:
-                    {
                         // Requête de mise à jour.
                         $io->text("Updating server...");
                         $this->serverManager->query->Rcon("svc_update");
                         break;
-                    }
 
                     case Server::ACTION_SERVICE:
-                    {
                         // Requête de mise en maintenance/verrouillage.
                         $io->text("Locking server...");
                         $this->serverManager->query->Rcon(sprintf("sv_password \"%s\"", bin2hex(random_bytes(15))));
                         break;
-                    }
 
                     default:
-                    {
                         // Action inconnue : aucune commande n'est envoyée au serveur.
                         $io->text("Unknown action, nothing to send.");
                         break;
-                    }
                 }
 
                 // On signale à Doctrine que la tâche a été exécutée avec succès.

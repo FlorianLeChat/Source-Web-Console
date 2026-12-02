@@ -117,91 +117,66 @@ final class ActionsController extends AbstractController
             switch ($action)
             {
                 case Server::ACTION_SHUTDOWN:
-                {
                     // Requête d'arrêt classique.
                     $this->serverManager->query->Rcon("sv_shutdown");
                     break;
-                }
 
                 case Server::ACTION_SHUTDOWN_FORCE:
-                {
                     // Requête d'arrêt forcée.
                     $this->serverManager->query->Rcon("quit");
                     break;
-                }
 
                 case Server::ACTION_RESTART:
-                {
                     // Requête de redémarrage.
                     $this->serverManager->query->Rcon("_restart");
                     break;
-                }
 
                 case Server::ACTION_UPDATE:
-                {
                     // Requête de mise à jour.
                     $this->serverManager->query->Rcon("svc_update");
                     break;
-                }
 
                 case Server::ACTION_SERVICE:
-                {
                     // Requête de mise en maintenance/verrouillage.
                     $this->serverManager->query->Rcon(sprintf("sv_password \"%s\"", bin2hex(random_bytes(15))));
                     break;
-                }
 
                 case "flashlight":
-                {
                     // Basculement de l'autorisation d'utilisation de la lampe torche.
                     $this->serverManager->query->Rcon("toggle mp_flashlight");
                     break;
-                }
 
                 case "cheats":
-                {
                     // Basculement de l'autorisation d'utilisation des commandes de triche.
                     $this->serverManager->query->Rcon("toggle sv_cheats");
                     break;
-                }
 
                 case "voice":
-                {
                     // Basculement de l'autorisation d'utilisation de la voix par IP.
                     $this->serverManager->query->Rcon("toggle sv_voiceenable");
                     break;
-                }
 
                 case "console":
-                {
                     // Exécution d'une commande sur le serveur.
                     $this->serverManager->query->Rcon($value);
                     break;
-                }
 
                 case "level":
-                {
                     // Changement de l'environnement/carte.
                     $this->serverManager->query->Rcon("changelevel \"$value\"");
                     break;
-                }
 
                 case "password":
-                {
                     // Changement du mot de passe du serveur.
                     $this->serverManager->query->Rcon("sv_password \"$value\"");
                     break;
-                }
 
                 case "gravity":
-                {
                     // Changement du niveau de gravité.
                     $this->serverManager->query->Rcon("sv_gravity \"$value\"");
                     break;
-                }
 
                 default:
-                {
                     // Si aucune action n'est trouvée, alors il s'agit probablement
                     //  d'une commande personnalisée. On tente dans ce cas de récupérer
                     //  les données de toutes les commandes pour trouver celles qui
@@ -217,7 +192,6 @@ final class ActionsController extends AbstractController
                     $this->serverManager->query->Rcon($command ? ($command->getContent() . " \"$value\"") : $value);
 
                     break;
-                }
             }
 
             // On enregistre l'action réalisée dans les événements journalisés.
