@@ -169,6 +169,12 @@ services:
         build:
             target: production
             context: .
+            cache_to:
+                - "type=registry,mode=max,\
+                  ref=registry.florian-dev.fr:443/floriantrayon/source-web-console:buildcache-${ENV_NAME}"
+            cache_from:
+                - "type=registry,\
+                  ref=registry.florian-dev.fr:443/floriantrayon/source-web-console:buildcache-${ENV_NAME}"
             dockerfile: ./docker/Dockerfile
         ports:
             - "${SERVER_PORT:-8080}:8080"
