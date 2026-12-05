@@ -84,7 +84,7 @@ final class LimiterSubscriberTest extends TestCase
     }
 
     //
-    // Limitation indépendante pour chaque adresse IP.
+    // Limitation indépendante pour chaque adresse IPv4 et chaque préfixe /64 IPv6.
     //
     public function testApiRateLimitPerAddress(): void
     {
@@ -94,5 +94,9 @@ final class LimiterSubscriberTest extends TestCase
 
         // Seconde adresse IP (quota distinct).
         self::assertNull($this->dispatch("/api/server/monitor", "198.51.100.2")->getResponse());
+
+        // Deux adresses IPv6 du même préfixe /64 (quota partagé).
+        self::assertNull($this->dispatch("/api/server/monitor", "2001:db8:0:1::1")->getResponse());
+        self::assertNotNull($this->dispatch("/api/server/monitor", "2001:db8:0:1:ffff::2")->getResponse());
     }
 }

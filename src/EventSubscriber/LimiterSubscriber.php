@@ -5,6 +5,7 @@
 //
 namespace App\EventSubscriber;
 
+use App\Security\ClientKey;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -31,9 +32,9 @@ final readonly class LimiterSubscriber implements EventSubscriberInterface
         $request = $event->getRequest();
 
         // On vérifie ensuite si la requête est une requête API ou non
-        //  avant de créer le limiteur de requêtes propre à l'adresse IP du client.
+        //  avant de créer le limiteur de requêtes propre au client (voir ClientKey).
         $apiRoute = str_contains($request->getUri(), "/api/");
-        $limiter = $this->apiLimiter->create($request->getClientIp());
+        $limiter = $this->apiLimiter->create(ClientKey::fromRequest($request));
 
         if ($apiRoute && !$limiter->consume(1)->isAccepted())
         {
