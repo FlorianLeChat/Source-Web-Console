@@ -1,6 +1,6 @@
 framework:
     mailer:
-        dsn: smtp://%env(SMTP_USERNAME)%:%env(SMTP_PASSWORD)%@%env(SMTP_HOST)%:%env(SMTP_PORT)%
+        dsn: smtp://%env(urlencode:SMTP_USERNAME)%:%env(urlencode:SMTP_PASSWORD)%@%env(SMTP_HOST)%:%env(SMTP_PORT)%
         envelope:
             sender: "%env(SMTP_USERNAME)%"
         headers:
